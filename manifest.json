@@ -1,0 +1,11 @@
+{
+    "manifest_version": 3,
+    "version": "1.0",
+    "name": "Emojify",
+    "description": "A sample emoji extension",
+    "action": {
+        "default_popup": "index.html"
+    },
+    "permissions": ["activeTab", "scripting"],
+    "host_permissions": ["<all_urls>"]
+}
