@@ -23,3 +23,6 @@ desktop.ini
 
 # Logs
 *.log
+
+# Instruções do Claude Code (só locais)
+CLAUDE.md

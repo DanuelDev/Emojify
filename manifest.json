@@ -4,7 +4,7 @@
     "name": "Emojify",
     "description": "Troca o texto da página por emojis",
     "action": {
-        "default_popup": "index.html"
+        "default_popup": "view/popup.html"
     },
     "permissions": ["activeTab", "scripting"]
 }
