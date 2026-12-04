@@ -6,12 +6,63 @@
     <title>Emojify</title>
     <style>
         body { min-width: 220px; }
+
+        /* --- Switch (liga/desliga) ---
+           Por baixo é um checkbox escondido.
+           O <span class="trilho"> desenha o fundo e o ::before desenha a bolinha. */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 22px;
+            vertical-align: middle;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .trilho {
+            position: absolute;
+            inset: 0;
+            background: #ccc;
+            border-radius: 22px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .trilho::before {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            left: 3px;
+            top: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+
+        /* Ligado: fundo verde e bolinha para a direita */
+        input:checked + .trilho { background: #4caf50; }
+        input:checked + .trilho::before { transform: translateX(18px); }
+
+        /* Contorno ao navegar pelo teclado (Tab) */
+        input:focus-visible + .trilho { outline: 2px solid #333; }
     </style>
 </head>
 <body>
-    <button id="myButton">Emojificar página</button>
-    <a href="options.html" target="_blank">ccc</a>
+    <!-- Switch: clicar no texto também liga/desliga -->
+    <label>
+        <span class="switch">
+            <input id="switchLigado" type="checkbox" role="switch">
+            <span class="trilho"></span>
+        </span>
+        Emojificar páginas
+    </label>
+
     <p id="mensagem"></p>
+
+    <!-- Abre a página de opções (porcentagem) numa nova aba -->
+    <a href="options.html" target="_blank">Configurações</a>
 
     <!-- type="module" permite usar import/export entre os arquivos -->
     <script type="module" src="../controller/popupController.js"></script>

@@ -7,8 +7,13 @@
         "default_popup": "view/popup.html"
     },
     "options_ui": {
-        "page": "options.html",
+        "page": "view/options.html",
         "open_in_tab": false
     },
-    "permissions": ["activeTab", "scripting"]
+    "background": {
+        "service_worker": "controller/backgroundController.js",
+        "type": "module"
+    },
+    "permissions": ["scripting", "storage"],
+    "host_permissions": ["<all_urls>"]
 }

@@ -1,11 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Emojify - configurações</title>
 </head>
 <body>
-    
+    <h2>% de palavras que viram emoji</h2>
+    <p>Exemplo: 2% = a cada 100 palavras, 2 viram emojis.</p>
+
+    <!-- Os campos só aceitam números de 0 a 100 -->
+    <p>
+        <label for="porcentagem">Começar com:</label>
+        <input id="porcentagem" type="number" min="0" max="100"> %
+    </p>
+    <p>
+        <label for="aumentoPorDia">Aumento por dia:</label>
+        <input id="aumentoPorDia" type="number" min="0" max="100"> %
+    </p>
+
+    <button id="salvar">Salvar</button>
+    <p>Ao salvar, a contagem de dias recomeça a partir de hoje.</p>
+
+    <p id="chanceHoje"></p>
+    <p id="mensagem"></p>
+
+    <!-- type="module" permite usar import/export entre os arquivos -->
+    <script type="module" src="../controller/optionsController.js"></script>
 </body>
 </html>

@@ -1,15 +1,23 @@
-// VIEW: cuida só da tela do popup (botão e mensagem).
+// VIEW: cuida só da tela do popup (switch e mensagem).
 // Não sabe nada sobre emojis nem sobre as APIs do Chrome.
 
-const botao = document.getElementById('myButton');
+const switchLigado = document.getElementById('switchLigado');
 const mensagem = document.getElementById('mensagem');
 
-// Avisa quando o usuário clicar no botão, chamando a função recebida
-export function aoClicarNoBotao(funcao) {
-    botao.addEventListener('click', funcao);
+// Deixa o switch ligado (true) ou desligado (false)
+export function mostrarSwitch(ligado) {
+    switchLigado.checked = ligado;
 }
 
-// Mostra um texto embaixo do botão
+// Avisa quando o usuário mexer no switch.
+// A função recebida ganha true (ligou) ou false (desligou).
+export function aoMudarSwitch(funcao) {
+    switchLigado.addEventListener('change', () => {
+        funcao(switchLigado.checked);
+    });
+}
+
+// Mostra um texto embaixo do switch
 export function mostrarMensagem(texto) {
     mensagem.textContent = texto;
 }
