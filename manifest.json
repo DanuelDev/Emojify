@@ -6,5 +6,9 @@
     "action": {
         "default_popup": "view/popup.html"
     },
+    "options_ui": {
+        "page": "options.html",
+        "open_in_tab": false
+    },
     "permissions": ["activeTab", "scripting"]
 }
