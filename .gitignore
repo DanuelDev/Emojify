@@ -1,0 +1,25 @@
+# Pacotes gerados da extensão
+*.zip
+*.crx
+
+# Chave privada da extensão (nunca versionar!)
+*.pem
+
+# Dependências (caso um dia use npm)
+node_modules/
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Arquivos de editor/IDE
+.vscode/
+.idea/
+*.swp
+
+# Configurações locais do Claude Code
+.claude/settings.local.json
+
+# Logs
+*.log
